@@ -1,21 +1,64 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>T-STAG | Vision and Language Group · IIT Roorkee</title>
-<meta name="description" content="A training-free defense for temporal graph networks. Research from the Vision and Language Group at IIT Roorkee, accepted as a poster at the Trustworthy AI for Good workshop at NeurIPS 2026.">
-<link rel="icon" href="assets/vlg.png"><link rel="stylesheet" href="assets/bulma.min.css"><link rel="stylesheet" href="style.css"></head>
-<body><header><div class="bar"><a class="brand" href="#top"><img src="assets/vlg.png" width="40" height="40" alt="">Vision and Language Group</a><nav aria-label="Page sections"><a href="#method">Method</a><a href="#results">Results</a><a href="#poster">Poster</a></nav></div></header>
-<main id="top"><section class="hero"><div class="hero-body has-text-centered"><div class="venue"><span></span>NeurIPS 2026 · Trustworthy AI for Good Workshop · Poster</div>
-<h1 class="title publication-title"><strong>T-STAG</strong><span>Training-Free Adversarial Defense for Temporal Graph Networks via Latent-Driven Surprise</span></h1>
-<p class="authors">Atharv Gupta<sup>*</sup><i>·</i>Jaikaran Singh<sup>*</sup><i>·</i>Akshat Jindal<sup>*</sup><i>·</i>Tanvi Sharma</p>
-<p class="affil">Vision and Language Group · Indian Institute of Technology Roorkee</p><small>* Equal contribution</small>
-<div class="publication-links"><a class="primary" href="assets/paper.pdf">Read paper ↗</a><a href="assets/slides.pdf">Slides ↗</a><a href="https://github.com/aksfactor14/T-STAG">GitHub ↗</a><a href="#poster">Poster ↓</a></div></div></section>
-<div class="wrap"><figure class="lead"><a href="assets/overview.png"><img src="assets/overview.png" alt="Pipeline showing the input graph, a node’s decaying memory, ranked surprise scores, and the filtered graph."></a><figcaption><b>Figure 1</b>From a timestamped interaction stream to a filtered training graph.</figcaption></figure>
-<section id="method"><div class="section-title"><p>Method</p><h2>Does this interaction fit both nodes’ histories?</h2></div>
-<div class="split"><div><p>A retweet creates a timestamped link between two accounts. It may look ordinary in isolation, even when it fits neither account’s recent activity. T-STAG uses this mismatch to identify potentially injected interactions before a temporal graph network trains.</p></div><figure><a href="assets/slides.pdf#page=2"><img loading="lazy" src="assets/events-diagram.png" alt="Slide diagram showing a retweet as an edge, a signup as a new node, and a profile change as a feature update."></a><figcaption><b>Slide 2</b>Events in a continuous-time graph.</figcaption></figure></div>
-<div class="steps"><article><h3>Remember</h3><p>Each node carries a memory vector. Past interactions fade exponentially as time passes.</p></article><article><h3>Score</h3><p>Before updating either memory, compare the event vector with the two endpoints’ recent histories. Lower alignment means higher surprise.</p></article><article><h3>Filter</h3><p>Rank interactions by surprise and prune within a removal budget. Per-node quotas help preserve coverage for sparsely connected nodes.</p></article></div></section>
-<section id="results"><div class="section-title"><p>Experiments</p><h2>Where does surprise help?</h2></div>
-<p class="intro">On Wikipedia, T-STAG achieved the highest test mean reciprocal rank (MRR) among the evaluated methods at all three LoReTTA severities. On UCI, gains over the undefended model were inconsistent. On MOOC, filtering hurt performance under injection-only attacks.</p>
-<table><caption>Wikipedia · LoReTTA · Test MRR (%) averaged over three seeds</caption><thead><tr><th>Severity</th><th>Undefended</th><th>SVD</th><th>T-STAG</th></tr></thead><tbody><tr><th>0.1</th><td>74.7</td><td>63.0</td><td>83.0</td></tr><tr><th>0.3</th><td>73.0</td><td>65.5</td><td>80.9</td></tr><tr><th>0.5</th><td>74.4</td><td>66.4</td><td>77.3</td></tr></tbody></table>
-<div class="graphs"><figure><a href="assets/scores.png"><img loading="lazy" src="assets/scores.png" alt="Distributions of surprise scores for genuine and injected events across the three datasets."></a><figcaption><b>Score separability</b>Overlap between genuine and injected events depends on the dataset and attack.</figcaption></figure><figure><a href="assets/timing.png"><img loading="lazy" src="assets/timing.png" alt="Construction time comparison of SVD and T-STAG on UCI, Wikipedia, and MOOC."></a><figcaption><b>Preprocessing time</b>T-STAG ran 1.4× faster than SVD on UCI, 35.1× on Wikipedia, and 16.9× on MOOC.</figcaption></figure></div></section>
-<section class="poster" id="poster"><a href="assets/poster.png"><img loading="lazy" src="assets/poster.png" alt="Preview of the draft workshop poster"></a><div><div class="section-title"><p>Workshop poster</p><h2>T-STAG at NeurIPS 2026</h2></div><p>Accepted as a poster at the Trustworthy AI for Good workshop. The draft brings together the threat model, filtering method, and experimental results.</p><a class="textlink" href="assets/poster.png">View draft poster ↗</a></div></section></div></main>
-<footer><div class="wrap"><div class="logos"><img src="assets/iitr.svg" alt="Indian Institute of Technology Roorkee"><img src="assets/vlg.png" alt="Vision and Language Group"><img src="assets/neurips.svg" alt="NeurIPS"></div><p>Website adapted from the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic Project Page Template</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p></div></footer></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>T-STAG: Training-Free Adversarial Defense for Temporal Graph Networks via Latent-Driven Surprise</title><meta name="description" content="T-STAG, a training-free defense for temporal graph networks from the Vision and Language Group at IIT Roorkee."><link rel="icon" href="assets/vlg.png"><link rel="stylesheet" href="assets/bulma.min.css"><link rel="stylesheet" href="style.css"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><script defer src="assets/fontawesome.all.min.js"></script><script defer src="citation.js"></script></head><body><main>
+<section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-1 publication-title">T-STAG: Training-Free Adversarial Defense for Temporal Graph Networks via Latent-Driven Surprise</h1>
+            <div class="is-size-5 publication-authors">
+              <span class="author-block"><a href="mailto:atharv_g@ece.iitr.ac.in">Atharv Gupta</a><sup>*</sup></span>, <span class="author-block"><a href="mailto:jaikaran_s@cs.iitr.ac.in">Jaikaran Singh</a><sup>*</sup></span>, <span class="author-block"><a href="mailto:akshat_j1@cs.iitr.ac.in">Akshat Jindal</a><sup>*</sup></span>, <span class="author-block"><a href="mailto:tanvi_s@ph.iitr.ac.in">Tanvi Sharma</a></span></div>
+
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">Vision and Language Group, Indian Institute of Technology Roorkee<br>Trustworthy AI for Good Workshop, NeurIPS 2026 · Poster<br><small>* Equal contribution</small></span>
+            </div>
+
+            <div class="column has-text-centered">
+              <div class="publication-links">
+               <span class="link-block"><a class="external-link button is-normal is-rounded is-dark" href="assets/paper.pdf"><span class="icon"><i class="fas fa-file-pdf" aria-hidden="true"></i></span><span>Paper</span></a></span>
+<span class="link-block"><a class="external-link button is-normal is-rounded is-dark" href="https://github.com/aksfactor14/T-STAG"><span class="icon"><i class="fab fa-github" aria-hidden="true"></i></span><span>Code</span></a></span>
+<span class="link-block"><a class="external-link button is-normal is-rounded is-dark" href="assets/slides.pdf"><span class="icon"><i class="fas fa-chalkboard" aria-hidden="true"></i></span><span>Slides</span></a></span>
+<span class="link-block"><a class="external-link button is-normal is-rounded is-dark" href="assets/poster.png"><span class="icon"><i class="fas fa-image" aria-hidden="true"></i></span><span>Poster (draft)</span></a></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+  
+<section class="hero teaser"><div class="container is-max-desktop"><div class="hero-body"><a href="assets/overview.png"><img width="1600" height="584" src="assets/overview.png" alt="T-STAG replays a corrupted graph, scores each interaction, and filters high-surprise edges before training."></a><h2 class="subtitle has-text-centered"><strong>T-STAG</strong> scores each interaction against its endpoints’ recent histories. A single pass through the event stream produces a filtered graph for training.</h2></div></div></section>
+<section class="section hero is-light">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Abstract</h2>
+          <div class="content has-text-justified">
+            <p>Continuous-Time Dynamic Graphs (CTDGs) naturally represent structurally and temporally evolving systems in high-stakes applications such as fraud detection, content moderation, and social networks. Temporal Graph Networks (TGNs) trained on such interaction data achieve strong performance on tasks like link prediction and node classification. Yet recent works show that they are vulnerable to adversarial perturbations of the training data that can quietly manipulate what the model learns. Adversarial attacks on CTDGs have received growing attention; however, defenses tailored to this temporal setting remain underexplored, and the few that exist are coupled to the very model they protect. We propose T-STAG (Temporal Surprise-scored Training-free Adversarial defense on Graphs), a training-free, victim-agnostic heuristic-based method for defending against adversarial attacks on CTDGs. T-STAG summarizes each node’s recent history with a latent state that jumps at events and decays exponentially between them. We observe that adversarially injected edges are often structurally surprising with respect to a node’s own history. Accordingly, we assign a surprise score to each edge in one chronological pass and filter the highest-surprise edges before the victim model is trained. We evaluate T-STAG on Wikipedia, UCI, and MOOC under two attack regimes: pure edge injection and a two-stage delete-then-inject attack. T-STAG is the strongest defense on Wikipedia against the two-stage attack at every severity, improving over undefended by up to 11% and SVD by up to 32%. In UCI, no method reliably beats undefended, and in MOOC, most defenses remain close to the undefended baseline under the two-stage attack, but trail under injection-only attack. T-STAG runs 1.4×–35.1× faster on average than the other training-free defense that we test (SVD). We provide thorough analysis of our method and identify weaknesses specific to other defenses.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+<section class="section hero is-small"><div class="container is-max-desktop"><div class="columns is-centered"><div class="column is-full"><div class="content"><h2 class="title is-3">Temporal graphs and event surprise</h2><p>A retweet links two accounts at a particular time. The graph also records the interactions that came before it. T-STAG uses that history to ask how well a new event fits the recent activity of both accounts.</p><figure><a href="assets/events-diagram.png"><img loading="lazy" class="blend-img-background" src="assets/events-diagram.png" alt="Slide diagram showing a retweet, an account signup, and a profile change."></a><figcaption><strong>Events in a continuous-time dynamic graph.</strong> A retweet adds an edge, a signup adds a node, and a profile change updates a node feature. From slide 2.</figcaption></figure><p>Each node’s memory decays between interactions. When two nodes interact, T-STAG compares their joint history with the current event vector, then updates both memories. It ranks events by surprise and removes high-scoring edges subject to per-node quotas.</p></div></div></div></div></section>
+<section class="section hero is-small is-light"><div class="container is-max-desktop"><div class="columns is-centered"><div class="column is-full"><div class="content"><h2 class="title is-3">Results</h2><p>On Wikipedia, T-STAG achieved the highest test mean reciprocal rank (MRR) among the evaluated defenses at every LoReTTA severity. The gains varied across datasets. On UCI, differences from the undefended model were inconsistent. On MOOC, the undefended model performed better at all three injection-only severities.</p><table class="table is-fullwidth"><caption>Wikipedia · LoReTTA · Test MRR (%) averaged over three seeds</caption><thead><tr><th>Severity</th><th>Undefended</th><th>SVD</th><th>T-STAG</th></tr></thead><tbody><tr><th>0.1</th><td>74.7</td><td>63.0</td><td>83.0</td></tr><tr><th>0.3</th><td>73.0</td><td>65.5</td><td>80.9</td></tr><tr><th>0.5</th><td>74.4</td><td>66.4</td><td>77.3</td></tr></tbody></table><figure><a href="assets/scores.png"><img loading="lazy" class="blend-img-background" src="assets/scores.png" alt="Surprise-score distributions for genuine and injected interactions across datasets."></a><figcaption><strong>Surprise-score distributions.</strong> The separation between genuine and injected interactions varies across datasets and attack settings.</figcaption></figure></div></div></div></div></section>
+<section class="section hero is-small"><div class="container is-max-desktop"><div class="columns is-centered"><div class="column is-full"><div class="content"><h2 class="title is-3">Preprocessing time</h2><figure><a href="assets/timing.png"><img loading="lazy" class="blend-img-background" src="assets/timing.png" alt="SVD and T-STAG construction times on three datasets."></a><figcaption><strong>Wall-clock construction time.</strong> Compared with SVD, T-STAG was 1.4× faster on UCI, 35.1× on Wikipedia, and 16.9× on MOOC.</figcaption></figure></div></div></div></div></section>
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <div class="bibtex-header">
+      <h2 class="title">BibTeX</h2>
+      <button class="copy-bibtex-btn" id="copy-citation" title="Copy BibTeX to clipboard">
+        <i class="fas fa-copy"></i>
+        <span class="copy-text">Copy</span>
+      </button>
+    </div>
+    <pre id="bibtex-code"><code>@misc{gupta2026tstag,
+  title = {{T-STAG: Training-Free Adversarial Defense for Temporal Graph Networks via Latent-Driven Surprise}},
+  author = {Gupta, Atharv and Singh, Jaikaran and Jindal, Akshat and Sharma, Tanvi},
+  year = {2026},
+  note = {Poster, Trustworthy AI for Good Workshop at NeurIPS 2026}
+}</code></pre>
+  </div>
+</section>
+
+</main><footer class="footer"><div class="container"><div class="content has-text-centered"><div class="affiliation-logos"><img src="assets/iitr.svg" alt="IIT Roorkee"><img src="assets/vlg.png" alt="Vision and Language Group"><img src="assets/neurips.svg" alt="NeurIPS"></div><p>Adapted from the <a href="https://horwitz.ai/mother/">MoTHer project page</a> and the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic Project Page Template</a>, based on <a href="https://nerfies.github.io/">Nerfies</a>.<br>Website design licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p></div></div></footer></body></html>
