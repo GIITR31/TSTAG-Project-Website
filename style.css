@@ -760,3 +760,6 @@ a:focus {
 .content figcaption { font-style:normal; }
 .table caption { text-align:left; margin:1rem 0 .5rem; }
 @media(max-width:600px){.table td,.table th{padding:.4rem}.affiliation-logos{gap:1rem}.affiliation-logos img{max-width:100px}.teaser .subtitle{margin-top:1rem}}
+
+.content .research-figure { max-width:100%; }
+.research-figure img { display:block; width:100%; height:auto; margin:auto; }
